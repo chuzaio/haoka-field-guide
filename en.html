@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Browse physical SIM and eSIM plans with real phone numbers across Asia, the Americas, Europe, Africa, and Oceania. Compare carriers, host networks, local pricing, validity, number-retention rules, activation steps, and official sources.">
+  <meta name="theme-color" content="#f4f7fb">
+  <title>Haoka Field Guide | SIM &amp; eSIM Plans with Phone Numbers</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="alternate" hreflang="zh-CN" href="index.html">
+  <link rel="alternate" hreflang="en" href="en.html">
+  <script>
+    (function(){
+      try {
+        var saved = localStorage.getItem('sim-guide-theme');
+        var theme = (saved === 'dark' || saved === 'light') ? saved : 'light';
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main-workspace" class="skip-link">Skip to main content</a>
+
+  <!-- Sticky Top Navigation -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#directory" id="brand-home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 2.8h7.1l5.4 5.4v10.6a2.4 2.4 0 0 1-2.4 2.4H7a2.4 2.4 0 0 1-2.4-2.4V5.2A2.4 2.4 0 0 1 7 2.8Z" fill="currentColor" fill-opacity=".12"/><path d="M7 2.8h7.1l5.4 5.4v10.6a2.4 2.4 0 0 1-2.4 2.4H7a2.4 2.4 0 0 1-2.4-2.4V5.2A2.4 2.4 0 0 1 7 2.8Z"/><rect x="8" y="10.5" width="8" height="7.2" rx="1.6" fill="currentColor" fill-opacity=".18"/><path d="M10.7 10.5v7.2m2.6-7.2v7.2M8 14.1h8" stroke-width="1.1"/></svg>
+        </span>
+        <span class="brand-text">
+          <strong>Haoka Field Guide</strong>
+          <small>SIM &amp; eSIM DIRECTORY</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <button type="button" class="nav-tab is-active" data-nav="directory" aria-current="page">Directory</button>
+        <button type="button" class="nav-tab" data-nav="retention">Keep-Number Rules</button>
+        <button type="button" class="nav-tab" data-nav="guide">Guide &amp; Disclaimer</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <a href="index.html" class="lang-opt" data-lang-link="zh" lang="zh-CN" title="切换至中文版">中文</a>
+          <span class="lang-opt is-active" aria-current="true">EN</span>
+        </div>
+        <span class="edition-badge" id="edition-badge">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>Checked <time id="checked-date" datetime="2026-12-12">2026-12-12</time></span>
+        </span>
+        <div class="cny-control-group" role="group" aria-label="Currency estimate controls">
+          <button type="button" id="cny-toggle" class="cny-toggle-btn is-active" aria-pressed="true" title="Toggle static USD price estimate">
+            <span class="cny-symbol" aria-hidden="true">$</span>
+            <span id="cny-toggle-label">USD Est.: ON</span>
+          </button>
+          <button type="button" id="fx-info-btn" class="cny-rate-btn" title="View static reference rates" aria-label="View reference rates">Rates</button>
+        </div>
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label="Toggle light or dark theme" title="Toggle light / dark theme">
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.9 3.1a9 9 0 1 0 7 11.9 7.8 7.8 0 0 1-7-11.9Z" fill="currentColor" fill-opacity=".18"/><path d="M13.9 3.1a9 9 0 1 0 7 11.9 7.8 7.8 0 0 1-7-11.9Z"/><path d="m19 3 .6 1.8 1.8.6-1.8.6-.6 1.8-.6-1.8-1.8-.6 1.8-.6Z" fill="currentColor" stroke="none"/></svg>
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.7" fill="currentColor" fill-opacity=".18"/><circle cx="12" cy="12" r="4.7"/><path d="M12 2.6v2.2m0 14.4v2.2M2.6 12h2.2m14.4 0h2.2M5.35 5.35l1.55 1.55m10.2 10.2 1.55 1.55M5.35 18.65l1.55-1.55m10.2-10.2 1.55-1.55"/></svg>
+        </button>
+        <button type="button" id="export-csv-btn" class="ghost-btn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15h16v4.1a1.9 1.9 0 0 1-1.9 1.9H5.9A1.9 1.9 0 0 1 4 19.1Z" fill="currentColor" fill-opacity=".15" stroke="none"/><path d="M4 15v4.1A1.9 1.9 0 0 0 5.9 21h12.2a1.9 1.9 0 0 0 1.9-1.9V15M12 3.2v11.2m-4-4.1 4 4.1 4-4.1"/><path d="M9.8 18h4.4" stroke-width="1.3"/></svg>
+          <span>Export CSV</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-workspace">
+    <!-- VIEW 1: DIRECTORY -->
+    <div id="view-directory" class="view-panel">
+      <!-- Compact Command Hero -->
+      <section class="hero">
+        <div class="container hero-inner">
+          <div class="hero-top">
+            <div class="hero-copy">
+              <p class="eyebrow-pill">MNOs &amp; MVNOs · Verified Country by Country</p>
+              <h1>One Phone Number,<br>From Setup to Retention.</h1>
+              <p class="hero-lead">Compare physical SIM and eSIM plans with real mobile numbers across countries. Local-currency pricing, validity cycles, number-retention rules, activation steps, and official source links.</p>
+            </div>
+            <div class="stats-grid" aria-label="Coverage overview">
+              <div class="stat-card">
+                <div class="stat-value"><b id="stat-countries">101</b><span>Countries</span></div>
+                <p class="stat-label">Across 5 regions · Carrier-level</p>
+              </div>
+              <div class="stat-card">
+                <div class="stat-value"><b id="stat-profiles">300</b><span>Profiles</span></div>
+                <p class="stat-label">Local currency &amp; validity split</p>
+              </div>
+              <div class="stat-card">
+                <div class="stat-value is-green"><b id="stat-reviewed">267</b><span>Reviewed</span></div>
+                <p class="stat-label">Pending items transparently flagged</p>
+              </div>
+              <div class="stat-card">
+                <div class="stat-value is-blue"><b id="stat-retention">147</b><span>Quick Rules</span></div>
+                <p class="stat-label">Searchable retention lookup index</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Integrated Search & Quick Jump -->
+          <div class="hero-search-wrap">
+            <form id="search-form" class="search-box" role="search">
+              <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.25" cy="10.25" r="6.65" fill="currentColor" fill-opacity=".10"/><circle cx="10.25" cy="10.25" r="6.65"/><path d="m15.35 15.35 4.9 4.9" stroke-width="2.5"/><path d="M7.5 7.8a3.7 3.7 0 0 1 2.8-1.25" stroke-width="1.35"/></svg>
+              <input id="search-input" name="search" type="search" autocomplete="off"
+                placeholder="Search country, carrier, host network, dial code, or retention keyword (e.g., Hong Kong, 365 days, T-Mobile, eSIM)">
+              <button type="button" id="clear-search-btn" class="clear-search-btn is-hidden">Clear</button>
+              <kbd class="kbd-hint" aria-hidden="true">/</kbd>
+            </form>
+
+            <div class="quick-chips-bar" id="quick-chips" aria-label="Quick country focus"></div>
+          </div>
+
+          <!-- Collapsible 3-Principle Strip -->
+          <div class="tips-banner">
+            <button type="button" id="toggle-tips-btn" class="tips-toggle" aria-expanded="false">
+              <span class="tips-toggle-left">
+                <span class="tips-kicker">Read First</span>
+                <span class="tips-summary">Having a number does not guarantee long-term use: separate card format from carrier type, track 3 distinct clocks, and check local vs. roaming coverage.</span>
+              </span>
+              <span class="tips-chevron" id="tips-chevron"><span>Show 3 principles</span><svg class="chevron-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6.5 9.5 4.4 4.4a1.55 1.55 0 0 0 2.2 0l4.4-4.4" stroke-width="2.2"/></svg></span>
+            </button>
+            <div id="tips-body" class="tips-body is-hidden">
+              <article class="tip-item">
+                <div class="tip-head"><span class="tip-code">SIM</span><strong>Separate Card Format from Carrier Type</strong></div>
+                <p>eSIM is how a profile is delivered; MVNO is a carrier business model. Physical SIMs can be MVNOs, and eSIMs can come directly from facilities-based MNOs.</p>
+              </article>
+              <article class="tip-item">
+                <div class="tip-head"><span class="tip-code">30d</span><strong>Track Three Separate Clocks</strong></div>
+                <p>Activation deadline, plan allowance validity, and phone-number retention period are independent. Top-ups may extend one without overriding tourist ID limits.</p>
+              </article>
+              <article class="tip-item">
+                <div class="tip-head"><span class="tip-code">+00</span><strong>Separate Number Features from Coverage Countries</strong></div>
+                <p>Multi-country roaming SIMs rarely issue local numbers in each destination. Receiving SMS also does not guarantee acceptance by banks, platforms, or government verification.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Directory Workspace -->
+      <section class="workspace container" id="directory" aria-label="Browse carriers by country">
+        <!-- Faceted Filter & View Bar -->
+        <div class="filter-panel">
+          <div class="filter-row-top">
+            <div id="continent-bar" class="continent-bar" role="group" aria-label="Filter by region"></div>
+            <div class="view-switcher" role="group" aria-label="View switcher">
+              <button type="button" id="view-grid-btn" class="view-btn is-active">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.4" y="3.4" width="7.1" height="7.1" rx="2" fill="currentColor" fill-opacity=".24"/><rect x="13.5" y="3.4" width="7.1" height="7.1" rx="2"/><rect x="3.4" y="13.5" width="7.1" height="7.1" rx="2"/><rect x="13.5" y="13.5" width="7.1" height="7.1" rx="2" fill="currentColor" fill-opacity=".24"/></svg>
+                <span>Cards</span>
+              </button>
+              <button type="button" id="view-table-btn" class="view-btn">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4" width="4.4" height="4.4" rx="1.3" fill="currentColor" fill-opacity=".22"/><rect x="3.5" y="9.8" width="4.4" height="4.4" rx="1.3" fill="currentColor" fill-opacity=".22"/><rect x="3.5" y="15.6" width="4.4" height="4.4" rx="1.3" fill="currentColor" fill-opacity=".22"/><path d="M11.1 6.2h9.4m-9.4 5.8h9.4m-9.4 5.8h9.4"/></svg>
+                <span>Table</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="filter-row-bottom">
+            <select id="filter-mode" aria-label="Card format">
+              <option value="">All Formats</option>
+              <option value="eSIM">eSIM Only</option>
+              <option value="Physical SIM">Physical SIM Only</option>
+            </select>
+            <select id="filter-operator" aria-label="Carrier type">
+              <option value="">All Carrier Types</option>
+              <option value="mno">MNO &amp; Sub-brands</option>
+              <option value="mvno">MVNO (Virtual)</option>
+              <option value="other">Brand / License TBD</option>
+            </select>
+            <select id="filter-number" aria-label="Number capability">
+              <option value="">All Number Types</option>
+              <option value="direct">Direct Voice &amp; SMS</option>
+              <option value="conditional">Conditional / Verify First</option>
+            </select>
+            <label class="filter-check">
+              <input type="checkbox" id="filter-verified">
+              <span>Hide items with pending checks</span>
+            </label>
+            <div class="filter-status-wrap">
+              <span id="result-status" class="result-status" role="status" aria-live="polite">Loading directory…</span>
+              <button type="button" id="reset-filters-btn" class="link-btn is-hidden">Reset All</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mobile Country Quick-Strip -->
+        <div id="mobile-country-strip" class="mobile-country-strip" aria-label="Mobile country quick selector"></div>
+
+        <!-- Sidebar + Results Layout -->
+        <div class="directory-layout">
+          <aside class="sidebar">
+            <div class="sidebar-card">
+              <div class="sidebar-head">
+                <span>Focus by Country</span>
+                <button type="button" id="sidebar-all-btn" class="link-btn is-hidden">Show All</button>
+              </div>
+              <div class="sidebar-search-wrap">
+                <input id="sidebar-search" class="sidebar-search" type="search" autocomplete="off" placeholder="Filter country or code (e.g., CH, +44)" aria-label="Filter countries in sidebar">
+              </div>
+              <nav id="country-sidebar" class="sidebar-nav" aria-label="Country index"></nav>
+              <div class="sidebar-note">
+                <strong>Retention is more than top-ups</strong>
+                <p>Tourist ID expiry, zero-balance inactivity, and account balance rules can all terminate a number.</p>
+              </div>
+            </div>
+          </aside>
+
+          <div class="results-col">
+            <div id="focus-banner" class="focus-banner is-hidden">
+              <span id="focus-banner-text"></span>
+              <button type="button" id="exit-focus-btn" class="link-btn">← All Countries</button>
+            </div>
+            <div id="results-container"></div>
+            <noscript>
+              <div class="empty-box">
+                <h3>JavaScript Required</h3>
+                <p>Please enable JavaScript to use interactive filtering, or download the <a href="data.en.json">structured dataset (data.en.json)</a> directly.</p>
+              </div>
+            </noscript>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- VIEW 2: RETENTION EXPLORER -->
+    <section id="view-retention" class="view-panel is-hidden container section-page" aria-label="Number retention quick lookup">
+      <div class="section-head">
+        <p class="eyebrow-pill">Check Conditions Before Keeping a Number Long-Term</p>
+        <h2>Keep-Number Rules Quick Lookup</h2>
+        <p class="section-desc">Product-specific retention triggers and post-expiry consequences—not a universal "cheapest keep-number" ranking. Grace periods do not equal normal service periods. Click any entry for full terms and official links.</p>
+      </div>
+
+      <div class="ret-toolbar">
+        <div class="ret-search-wrap">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.25" cy="10.25" r="6.65" fill="currentColor" fill-opacity=".10"/><circle cx="10.25" cy="10.25" r="6.65"/><path d="m15.35 15.35 4.9 4.9" stroke-width="2.5"/><path d="M7.5 7.8a3.7 3.7 0 0 1 2.8-1.25" stroke-width="1.35"/></svg>
+          <input id="ret-search" type="search" autocomplete="off" placeholder="Filter by country, product, amount, or days (e.g., 365 days, HK$10, PAC, tourist, 180 days)">
+        </div>
+        <div id="ret-tags" class="ret-tags" role="group" aria-label="Filter by retention rule category"></div>
+      </div>
+
+      <div class="table-card">
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col" style="width:24%">Country / Product</th>
+                <th scope="col" style="width:14%">Rule Type</th>
+                <th scope="col" style="width:32%">Retention Action or Limit</th>
+                <th scope="col" style="width:30%">After Expiry</th>
+              </tr>
+            </thead>
+            <tbody id="ret-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+      <p class="table-footnote">Each rule applies only to the specified product. Full terms and official sources are inside each product drawer; this table makes no exception guarantees for tourist registration, arrears, or compliance suspension.</p>
+    </section>
+
+    <!-- VIEW 3: READING GUIDE & DISCLAIMER -->
+    <section id="view-guide" class="view-panel is-hidden container section-page section-narrow" aria-label="Reading guide and full disclaimer">
+      <div class="section-head">
+        <p class="eyebrow-pill">Read Before Choosing</p>
+        <h2>Having a Number Does Not Mean You Can Keep It Indefinitely.</h2>
+      </div>
+
+      <div class="reading-grid">
+        <article class="reading-card">
+          <span class="tip-code lg">SIM</span>
+          <h3>Separate Card Format from Carrier Type</h3>
+          <p>eSIM is how a card is provisioned; MVNO is the carrier's business model. Physical SIMs can come from MVNOs, and eSIMs can come from facilities-based MNOs.</p>
+        </article>
+        <article class="reading-card">
+          <span class="tip-code lg">30d</span>
+          <h3>Three Separate Clocks</h3>
+          <p>Post-purchase activation window, plan allowance validity, and number retention period are calculated separately. Top-ups may extend one while tourist ID rules still cap the line.</p>
+        </article>
+        <article class="reading-card">
+          <span class="tip-code lg">+00</span>
+          <h3>Number Features vs. Coverage Countries</h3>
+          <p>A SIM covering multiple countries rarely issues local numbers for each country. Receiving SMS also does not guarantee passing bank, platform, or government KYC checks.</p>
+        </article>
+      </div>
+
+      <div id="disclaimer" class="disclaimer-panel">
+        <div class="disclaimer-copy">
+          <p class="disclaimer-kicker">About This Guide · Full Terms</p>
+          <h3>Content Notice &amp; Disclaimer</h3>
+
+          <div class="disclaimer-special-note" role="note">
+            <strong>Important Notice:</strong> This site compiles publicly available information for reference only and does not constitute a purchase recommendation or service availability guarantee. All purchasing, activation, usage, pricing, and number-retention policies are governed strictly by each carrier's latest official terms.
+          </div>
+
+          <div class="disclaimer-sections">
+            <article class="disclaimer-section-card">
+              <h4><span class="clause-num">1</span>Nature &amp; Independence of This Site</h4>
+              <p>This site is an independent global SIM, eSIM, mobile number, and telecom tariff directory created for public reference, product comparison, and informational lookup.</p>
+              <p>This site does not represent any carrier, brand, enterprise, government agency, or regulator in any country or region. Unless explicitly stated otherwise, this site has no official affiliation, agency, or authorized partnership with any listed carrier or company.</p>
+              <p>All content is provided solely for informational compilation and discussion. It does not constitute a purchase recommendation, commercial promotion, legal advice, or service guarantee, nor is it intended to target, disparage, or defame any individual, company, brand, or organization.</p>
+            </article>
+
+            <article class="disclaimer-section-card">
+              <h4><span class="clause-num">2</span>Information Sources &amp; AI Assistance Notice</h4>
+              <p>Portions of this site are researched, compiled, translated, analyzed, and generated with both human review and AI assistance, primarily drawn from official carrier websites, public terms of service, public regulatory materials, and other open sources.</p>
+              <p>Links attached to entries help readers trace the specific product and supporting information. A source may be a carrier page, regulator document, or third-party sales channel. An accessible link does not mean its owner approves our interpretation or grants permission to copy, translate, or republish that page.</p>
+              <p>Although reasonable effort is made to verify entries, factors such as update frequency, translation nuances, regional differences, webpage access restrictions, and limitations of AI-assisted content mean we cannot guarantee 100% accuracy, completeness, real-time currency, or applicability to every user.</p>
+              <p>“Verified” labels, review notes, and checked dates describe the project's internal assessment at the time. They are not carrier approval, a promise that every price or rule remains current, or evidence of copyright or trademark permission.</p>
+              <p>Verification dates displayed on this site indicate only when an entry was checked or compiled, not that the product or terms remain valid afterward.</p>
+              <p>If any discrepancy exists between this site and official materials, the carrier's latest official announcements, terms of service, customer support responses, and your actual account dashboard always prevail.</p>
+            </article>
+
+            <article class="disclaimer-section-card">
+              <h4><span class="clause-num">3</span>Purchasing, Activation &amp; Regional Restrictions</h4>
+              <p><strong>Not every SIM or eSIM listed on this site supports direct online purchase, remote sign-up, overseas activation, or immediate use upon purchase.</strong></p>
+              <p>Certain products may require initial activation within the home country/region, local cellular network registration, in-store application, real-name KYC verification, immigration/entry checks, or eligible local payment methods, as well as age, nationality, residency, visa, device model, or other eligibility requirements.</p>
+              <p>Listing a product on this site does not imply it can be bought, activated, or used worldwide, nor does it guarantee that users in Mainland China or any other specific region can order or use it.</p>
+              <p>Eligibility, activation rules, international roaming, network access, and real-world availability in Mainland China or any other country/region are strictly subject to the carrier's latest official rules and applicable local laws.</p>
+              <p>This site compiles public information only and makes no guarantee regarding purchase success, activation success, or actual service performance.</p>
+            </article>
+
+            <article class="disclaimer-section-card">
+              <h4><span class="clause-num">4</span>Pricing, Fees &amp; Plan Validity</h4>
+              <p>Listed prices, plan allowances, data quotas, voice/SMS rates, top-up amounts, promotions, and validity durations may change with carrier policies, sales channels, regions, and time.</p>
+              <p>Some listed prices reflect limited-time promotions, new-customer offers, channel-specific pricing, or conditional rates, and may exclude taxes, shipping, activation fees, administrative fees, roaming charges, foreign-exchange fees, or other surcharges. Built-in currency estimates use static reference rates for rough comparison only.</p>
+              <p>Plan validity, phone-number validity, credit balance expiry, KYC registration validity, and roaming service validity may be governed independently; never assume one validity window guarantees keeping the number or all services.</p>
+              <p>Always rely on the carrier's official checkout page, account portal, and latest terms for exact charges and entitlements.</p>
+            </article>
+
+            <article class="disclaimer-section-card">
+              <h4><span class="clause-num">5</span>Number Retention &amp; Telecom Features</h4>
+              <p>Retention methods, minimum top-up amounts, number lifespans, and renewal rules listed here are for reference only.</p>
+              <p>Even if a user tops up, sends SMS, places calls, or keeps a SIM registered according to published rules, permanent number retention is never guaranteed.</p>
+              <p>Carriers may restrict service, freeze accounts, suspend lines, or reclaim numbers due to prolonged overseas roaming, inactivity, KYC expiration, account anomalies, policy changes, product discontinuation, or other reasons.</p>
+              <p>This site does not guarantee permanent number retention, nor does it guarantee support for international roaming, Wi-Fi Calling (VoWiFi), VoLTE, incoming/outgoing SMS, voice calls, or other features, which depend on device hardware, OS version, carrier configuration, location, network environment, and account standing.</p>
+            </article>
+
+            <article class="disclaimer-section-card">
+              <h4><span class="clause-num">6</span>OTP / Verification Codes &amp; Third-Party Compatibility</h4>
+              <p>Having a real mobile phone number does not guarantee receiving verification codes from all services or passing third-party identity checks.</p>
+              <p>Banks, financial institutions, online platforms, government portals, and other third parties may enforce independent restrictions based on country/region, MNO vs. MVNO type, number category, or roaming state.</p>
+              <p>This site does not guarantee that any listed number will work for specific registrations, account linking, KYC, OTP delivery, or account recovery. Never rely on an unverified number as the sole security recovery method for critical or financial accounts.</p>
+            </article>
+
+            <article class="disclaimer-section-card">
+              <h4><span class="clause-num">7</span>Laws &amp; Compliant Use</h4>
+              <p>Users purchasing, registering, activating, or using telecom products must comply with all applicable laws, real-name registration mandates, telecommunications regulations, and carrier terms in both their location and the carrier's jurisdiction.</p>
+              <p>This site does not encourage or support fraudulent KYC, identity misuse, scams, harassment, spam, or any unlawful activity, nor does it offer any assurance of bypassing carrier or third-party compliance requirements. Users bear sole legal responsibility for their own actions.</p>
+            </article>
+
+            <article class="disclaimer-section-card">
+              <h4><span class="clause-num">8</span>Third-Party Links &amp; External Services</h4>
+              <p>This site contains links to official carrier websites, regulatory portals, and other external pages solely to help users consult original sources and verify facts.</p>
+              <p>We do not control the content, availability, security, privacy policies, transactions, or future changes of third-party websites, and make no warranty regarding their products or services. Verify authenticity, security, and terms independently before submitting personal information or payments.</p>
+            </article>
+
+            <article class="disclaimer-section-card">
+              <h4><span class="clause-num">9</span>Intellectual Property, Open Source &amp; Takedown</h4>
+              <p>All third-party brand names, trademarks, product names, and protected materials referenced on this site belong to their respective owners.</p>
+              <p>References to carrier names and public facts are solely for identification, factual description, and source attribution, and do not imply official endorsement or authorization.</p>
+              <p>Program code, styles, and original graphics that contributors have the right to license are released under MIT. Original descriptions, translations, and selection or arrangement of data that contributors can license are released under CC BY 4.0. An HTML file may contain both code and editorial text, covered by their respective licenses. The team credit is Haoka Field Guide contributors; the repository license files define the detailed scope.</p>
+              <p>These licenses do not grant rights to third-party trademarks, logos, photographs, page designs, original terms, or external databases. We claim no exclusive rights in plain facts, but public access to facts does not make protected wording freely reproducible. Reusers should check the applicable license and sources and avoid implying endorsement by a carrier or this project.</p>
+              <p>This notice explains the project's position. It adds no restriction to MIT or CC BY 4.0 and does not replace actual rights checks. Read the <a href="LEGAL_NOTICE.en.md">full rights and content notice</a> for more detail.</p>
+              <p><strong>For a suspected infringement or other rights concern, identify the specific page, disputed material, evidence of ownership or source, and a way to reply. Maintainers will review the information and may correct, temporarily hide, or remove affected content. A complaint alone does not establish infringement.</strong></p>
+            </article>
+
+            <article class="disclaimer-section-card">
+              <h4><span class="clause-num">10</span>Commercial Independence</h4>
+              <p>Including, displaying, ordering, or comparing any product does not constitute an endorsement, sponsorship, or warranty.</p>
+              <p>If sponsorships, commercial partnerships, affiliate links, review units, or other relationships affecting editorial independence are ever introduced, they will be clearly disclosed.</p>
+            </article>
+
+            <article class="disclaimer-section-card">
+              <h4><span class="clause-num">11</span>Limitation of Liability</h4>
+              <p>This site is provided "as is" based on currently available public information, with no express or implied warranty of continuous availability, accuracy, or fitness for a particular purpose.</p>
+              <p>Users should independently verify all details and evaluate risks before purchasing, topping up, renewing, retaining, or using any telecom service.</p>
+              <p>To the fullest extent permitted by applicable law, this site is not liable for losses arising from carrier policy changes, update delays, third-party changes, purchase/activation failures, number reclamation, account limits, or service interruptions. Nothing in this notice excludes or limits any liability that cannot legally be excluded or limited.</p>
+            </article>
+
+            <article class="disclaimer-section-card">
+              <h4><span class="clause-num">12</span>Corrections, Feedback &amp; Contact</h4>
+              <p>Given the large number of countries, regions, and telecom plans covered, omissions, translation differences, outdated prices, or errors may inevitably occur.</p>
+              <p>If you spot an error, want to contribute data, request a <strong>copyright takedown or content revision</strong>, or share suggestions or partnership inquiries, please reach out via the channels listed here; verified takedown or correction requests will be handled promptly.</p>
+              <p>Do not include full phone numbers, identity documents, one-time codes, account credentials, or another person's personal information in public feedback. Use a private channel for non-public evidence.</p>
+              <p><strong>Please contact via forum message first.</strong> Because the email address listed is a forwarding relay that occasionally drops forwarded messages, email should be treated as a secondary contact channel only.</p>
+              <p>We reserve the right to supplement, revise, or update site content and this disclaimer as needed; the latest published version on this site applies.</p>
+            </article>
+          </div>
+        </div>
+
+        <aside class="contact-card is-sticky">
+          <h4>Corrections, Takedown &amp; Feedback</h4>
+          <p class="contact-desc">If you find outdated or inaccurate entries, <strong>suspect copyright/trademark infringement, or have any other objection</strong>, please specify the entry and details—<strong>verified requests will be promptly removed or revised</strong>. <strong>Please contact via forum message first</strong>; email is a secondary channel only.</p>
+          <div class="contact-alert" role="note">
+            <strong>Contact Channel Notice (Forum Message Preferred):</strong> The email below is a forwarding address that may occasionally drop forwarded emails. For important feedback, takedown notices, or replies, please leave a forum message first.
+          </div>
+          <a class="contact-link" href="mailto:sunlamp.bitumen6y@icloud.com">
+            <span>
+              <strong>Send Email (Secondary Channel)</strong>
+              <small>sunlamp.bitumen6y@icloud.com</small>
+            </span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="3" fill="currentColor" fill-opacity=".12"/><rect x="3" y="5.5" width="18" height="13" rx="3"/><path d="m4.1 7.1 6.3 5a2.5 2.5 0 0 0 3.2 0l6.3-5"/><path d="m4.4 16.9 4.1-3.5m11.1 3.5-4.1-3.5" stroke-width="1.15"/></svg>
+          </a>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- Persistent Bottom Disclaimer & Footer -->
+  <footer class="site-footer container">
+    <div class="footer-disclaimer-bar">
+      <div class="footer-disclaimer-copy">
+        <div class="footer-disclaimer-head">
+          <strong>Disclaimer</strong>
+          <span class="status-pill status-partial">Partially AI-Assisted · Not Guaranteed 100% Accurate</span>
+        </div>
+        <p>Portions of this site are compiled and generated with AI assistance for reference only and do not constitute purchase recommendations or availability guarantees. <strong>Not all SIM/eSIM products support remote purchase, overseas activation, or use in Mainland China</strong>; local activation, KYC, and regional restrictions may apply. Always follow each carrier's latest official terms. For errors, <strong>suspected infringement, or other objections, please reach out via forum message first for prompt removal or revision</strong> (email is a secondary channel only).</p>
+      </div>
+      <div class="footer-disclaimer-actions">
+        <a class="ghost-btn" href="mailto:sunlamp.bitumen6y@icloud.com">Email: sunlamp.bitumen6y@icloud.com</a>
+        <button type="button" id="footer-open-disclaimer" class="soft-btn">Full Disclaimer →</button>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>Haoka Field Guide · SIM &amp; eSIM Directory · Last updated <span id="footer-checked">2026-12-12</span></span>
+      <div class="footer-bottom-actions">
+        <a href="LEGAL_NOTICE.en.md" class="link-btn">Rights Notice</a>
+        <a href="LICENSE" class="link-btn">Code License</a>
+        <a href="LICENSE-DATA.md" class="link-btn">Data License</a>
+        <a href="index.html" class="link-btn" lang="zh-CN">中文版</a>
+        <button type="button" id="footer-export-btn" class="link-btn">Export Filtered CSV</button>
+        <button type="button" id="print-btn" class="link-btn">Print / Save PDF</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Side-by-Side Compare Dock -->
+  <div id="compare-dock" class="compare-dock is-hidden" role="region" aria-label="Product comparison dock">
+    <div class="compare-dock-left">
+      <span class="compare-badge" id="compare-count-label">0/3 Selected</span>
+      <div id="compare-chips" class="compare-chips"></div>
+    </div>
+    <div class="compare-dock-actions">
+      <button type="button" id="clear-compare-btn" class="subtle-btn">Clear</button>
+      <button type="button" id="open-compare-btn" class="primary-btn">Compare Side-by-Side</button>
+    </div>
+  </div>
+
+  <!-- Slide-over Product Detail Drawer -->
+  <div id="detail-drawer" class="drawer-backdrop" role="dialog" aria-modal="true" aria-labelledby="drawer-title" aria-hidden="true">
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <div class="drawer-header-copy">
+          <div class="drawer-badges" id="drawer-badges"></div>
+          <h2 id="drawer-title"></h2>
+          <p id="drawer-subtitle"></p>
+        </div>
+        <div class="drawer-header-actions">
+          <button type="button" id="drawer-compare-btn" class="ghost-btn compact">+ Compare</button>
+          <button type="button" id="drawer-copy-link" class="ghost-btn compact">Copy Link</button>
+          <button type="button" id="drawer-close" class="close-btn" aria-label="Close details">×</button>
+        </div>
+      </div>
+      <div id="drawer-body" class="drawer-body"></div>
+    </div>
+  </div>
+
+  <!-- Side-by-Side Compare Modal -->
+  <div id="compare-modal" class="modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="compare-modal-title">
+    <div class="modal-dialog modal-xl">
+      <div class="modal-header">
+        <div>
+          <p class="modal-kicker">Side-by-Side Comparison</p>
+          <h3 id="compare-modal-title">Selected SIM &amp; eSIM Plans</h3>
+        </div>
+        <button type="button" id="compare-close" class="close-btn" aria-label="Close comparison">×</button>
+      </div>
+      <div id="compare-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- FX Rates Info Modal -->
+  <div id="fx-modal" class="modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="fx-modal-title">
+    <div class="modal-dialog modal-md">
+      <div class="modal-header">
+        <div>
+          <p class="modal-kicker">Static Reference Rates · Zero External Requests</p>
+          <h3 id="fx-modal-title">Reference Exchange Rates</h3>
+        </div>
+        <button type="button" id="fx-close" class="close-btn" aria-label="Close exchange rates">×</button>
+      </div>
+      <div id="fx-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <button type="button" id="back-to-top" class="back-to-top" aria-label="Back to top" title="Back to top">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17.5 14.5-4.4-4.4a1.55 1.55 0 0 0-2.2 0l-4.4 4.4"/></svg>
+  </button>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="按亚洲、美洲、欧洲、非洲和大洋洲，查询带号码的实体 SIM 与 eSIM。比较运营商、母网、价格、有效期、保号规则及开卡流程，并查看官方来源。">
+  <meta name="theme-color" content="#f4f7fb">
+  <title>号卡地理志｜SIM 与 eSIM 号码卡指南</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="alternate" hreflang="zh-CN" href="index.html">
+  <link rel="alternate" hreflang="en" href="en.html">
+  <script>
+    (function(){
+      try {
+        var saved = localStorage.getItem('sim-guide-theme');
+        var theme = (saved === 'dark' || saved === 'light') ? saved : 'light';
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main-workspace" class="skip-link">跳到主要内容</a>
+
+  <!-- Sticky Top Navigation -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#directory" id="brand-home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 2.8h7.1l5.4 5.4v10.6a2.4 2.4 0 0 1-2.4 2.4H7a2.4 2.4 0 0 1-2.4-2.4V5.2A2.4 2.4 0 0 1 7 2.8Z" fill="currentColor" fill-opacity=".12"/><path d="M7 2.8h7.1l5.4 5.4v10.6a2.4 2.4 0 0 1-2.4 2.4H7a2.4 2.4 0 0 1-2.4-2.4V5.2A2.4 2.4 0 0 1 7 2.8Z"/><rect x="8" y="10.5" width="8" height="7.2" rx="1.6" fill="currentColor" fill-opacity=".18"/><path d="M10.7 10.5v7.2m2.6-7.2v7.2M8 14.1h8" stroke-width="1.1"/></svg>
+        </span>
+        <span class="brand-text">
+          <strong>号卡地理志</strong>
+          <small>HAOKA FIELD GUIDE</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="主导航">
+        <button type="button" class="nav-tab is-active" data-nav="directory" aria-current="page">国家目录</button>
+        <button type="button" class="nav-tab" data-nav="retention">保号速查</button>
+        <button type="button" class="nav-tab" data-nav="guide">阅读说明与声明</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <div class="lang-switch" role="group" aria-label="语言切换">
+          <span class="lang-opt is-active" aria-current="true">中文</span>
+          <a href="en.html" class="lang-opt" data-lang-link="en" lang="en" title="Switch to English edition">EN</a>
+        </div>
+        <span class="edition-badge" id="edition-badge">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>核验 <time id="checked-date" datetime="2026-12-12">2026-12-12</time></span>
+        </span>
+        <div class="cny-control-group" role="group" aria-label="人民币换算控制">
+          <button type="button" id="cny-toggle" class="cny-toggle-btn is-active" aria-pressed="true" title="开关自动换算人民币">
+            <span class="cny-symbol" aria-hidden="true">¥</span>
+            <span id="cny-toggle-label">人民币换算</span>
+          </button>
+          <button type="button" id="fx-info-btn" class="cny-rate-btn" title="查看当前参考汇率与来源" aria-label="查看参考汇率">汇率</button>
+        </div>
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label="切换浅色或深色主题" title="切换浅色 / 深色主题">
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.9 3.1a9 9 0 1 0 7 11.9 7.8 7.8 0 0 1-7-11.9Z" fill="currentColor" fill-opacity=".18"/><path d="M13.9 3.1a9 9 0 1 0 7 11.9 7.8 7.8 0 0 1-7-11.9Z"/><path d="m19 3 .6 1.8 1.8.6-1.8.6-.6 1.8-.6-1.8-1.8-.6 1.8-.6Z" fill="currentColor" stroke="none"/></svg>
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.7" fill="currentColor" fill-opacity=".18"/><circle cx="12" cy="12" r="4.7"/><path d="M12 2.6v2.2m0 14.4v2.2M2.6 12h2.2m14.4 0h2.2M5.35 5.35l1.55 1.55m10.2 10.2 1.55 1.55M5.35 18.65l1.55-1.55m10.2-10.2 1.55-1.55"/></svg>
+        </button>
+        <button type="button" id="export-csv-btn" class="ghost-btn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15h16v4.1a1.9 1.9 0 0 1-1.9 1.9H5.9A1.9 1.9 0 0 1 4 19.1Z" fill="currentColor" fill-opacity=".15" stroke="none"/><path d="M4 15v4.1A1.9 1.9 0 0 0 5.9 21h12.2a1.9 1.9 0 0 0 1.9-1.9V15M12 3.2v11.2m-4-4.1 4 4.1 4-4.1"/><path d="M9.8 18h4.4" stroke-width="1.3"/></svg>
+          <span>导出 CSV</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-workspace">
+    <!-- VIEW 1: DIRECTORY -->
+    <div id="view-directory" class="view-panel">
+      <!-- Compact Command Hero -->
+      <section class="hero">
+        <div class="container hero-inner">
+          <div class="hero-top">
+            <div class="hero-copy">
+              <p class="eyebrow-pill">基础运营商与 MVNO · 按国家逐家核验</p>
+              <h1>一张号码卡，从开通到保留。</h1>
+              <p class="hero-lead">按国家整理各家运营商及品牌的带号码实体 SIM 与 eSIM，原币标注价格、有效周期、保号触发条件与开卡门槛，每条资料均附官方来源。</p>
+            </div>
+            <div class="stats-grid" aria-label="收录概览">
+              <div class="stat-card">
+                <div class="stat-value"><b id="stat-countries">101</b><span>国/地区</span></div>
+                <p class="stat-label">覆盖五大洲 · 逐家整理</p>
+              </div>
+              <div class="stat-card">
+                <div class="stat-value"><b id="stat-profiles">300</b><span>份资料</span></div>
+                <p class="stat-label">原币价格与周期分列</p>
+              </div>
+              <div class="stat-card">
+                <div class="stat-value is-green"><b id="stat-reviewed">267</b><span>份已复核</span></div>
+                <p class="stat-label">仍待确认项透明标出</p>
+              </div>
+              <div class="stat-card">
+                <div class="stat-value is-blue"><b id="stat-retention">147</b><span>条速查</span></div>
+                <p class="stat-label">高频保号规则快速索引</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Integrated Search & Quick Jump -->
+          <div class="hero-search-wrap">
+            <form id="search-form" class="search-box" role="search">
+              <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.25" cy="10.25" r="6.65" fill="currentColor" fill-opacity=".10"/><circle cx="10.25" cy="10.25" r="6.65"/><path d="m15.35 15.35 4.9 4.9" stroke-width="2.5"/><path d="M7.5 7.8a3.7 3.7 0 0 1 2.8-1.25" stroke-width="1.35"/></svg>
+              <input id="search-input" name="search" type="search" autocomplete="off"
+                placeholder="输入国家、运营商、母网、区号或保号关键词（如：香港、365天、T-Mobile、eSIM）">
+              <button type="button" id="clear-search-btn" class="clear-search-btn is-hidden">清除</button>
+              <kbd class="kbd-hint" aria-hidden="true">/</kbd>
+            </form>
+
+            <div class="quick-chips-bar" id="quick-chips" aria-label="快捷聚焦地区"></div>
+          </div>
+
+          <!-- Collapsible 3-Principle Strip -->
+          <div class="tips-banner">
+            <button type="button" id="toggle-tips-btn" class="tips-toggle" aria-expanded="false">
+              <span class="tips-toggle-left">
+                <span class="tips-kicker">先分清，再选择</span>
+                <span class="tips-summary">有号码不代表能一直用：卡型与运营商分开看 · 三种期限分别算 · 漫游国≠当地号码</span>
+              </span>
+              <span class="tips-chevron" id="tips-chevron"><span>展开 3 条原则</span><svg class="chevron-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6.5 9.5 4.4 4.4a1.55 1.55 0 0 0 2.2 0l4.4-4.4" stroke-width="2.2"/></svg></span>
+            </button>
+            <div id="tips-body" class="tips-body is-hidden">
+              <article class="tip-item">
+                <div class="tip-head"><span class="tip-code">SIM</span><strong>卡片形式和运营商类型分开看</strong></div>
+                <p>eSIM 是卡的载入方式；MVNO 是业务类型。实体卡也可以来自虚拟运营商，eSIM 也可以来自自建网络的 MNO。</p>
+              </article>
+              <article class="tip-item">
+                <div class="tip-head"><span class="tip-code">30d</span><strong>三种时间，分别计算</strong></div>
+                <p>购买后的激活期限、套餐权益有效期、号码保留期限互不等同。充值可能延长其中一项，也可能受游客实名期限限制。</p>
+              </article>
+              <article class="tip-item">
+                <div class="tip-head"><span class="tip-code">+00</span><strong>号码功能和使用国家分开看</strong></div>
+                <p>覆盖多国的卡未必发放各国本地号码。能收短信也不等于能通过银行、平台或政府的实名验证。</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Directory Workspace -->
+      <section class="workspace container" id="directory" aria-label="按国家查运营商">
+        <!-- Faceted Filter & View Bar -->
+        <div class="filter-panel">
+          <div class="filter-row-top">
+            <div id="continent-bar" class="continent-bar" role="group" aria-label="按洲筛选"></div>
+            <div class="view-switcher" role="group" aria-label="视图切换">
+              <button type="button" id="view-grid-btn" class="view-btn is-active">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.4" y="3.4" width="7.1" height="7.1" rx="2" fill="currentColor" fill-opacity=".24"/><rect x="13.5" y="3.4" width="7.1" height="7.1" rx="2"/><rect x="3.4" y="13.5" width="7.1" height="7.1" rx="2"/><rect x="13.5" y="13.5" width="7.1" height="7.1" rx="2" fill="currentColor" fill-opacity=".24"/></svg>
+                <span>卡片</span>
+              </button>
+              <button type="button" id="view-table-btn" class="view-btn">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4" width="4.4" height="4.4" rx="1.3" fill="currentColor" fill-opacity=".22"/><rect x="3.5" y="9.8" width="4.4" height="4.4" rx="1.3" fill="currentColor" fill-opacity=".22"/><rect x="3.5" y="15.6" width="4.4" height="4.4" rx="1.3" fill="currentColor" fill-opacity=".22"/><path d="M11.1 6.2h9.4m-9.4 5.8h9.4m-9.4 5.8h9.4"/></svg>
+                <span>速览表</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="filter-row-bottom">
+            <select id="filter-mode" aria-label="卡片形式">
+              <option value="">全部卡型</option>
+              <option value="eSIM">仅 eSIM</option>
+              <option value="实体 SIM">仅实体 SIM</option>
+            </select>
+            <select id="filter-operator" aria-label="运营商类型">
+              <option value="">全部运营商类型</option>
+              <option value="mno">MNO 及自有品牌</option>
+              <option value="mvno">虚拟运营商 MVNO</option>
+              <option value="other">品牌／许可关系另核对</option>
+            </select>
+            <select id="filter-number" aria-label="号码功能">
+              <option value="">全部号码功能</option>
+              <option value="direct">带可用通话短信号码</option>
+              <option value="conditional">需额外确认或启用</option>
+            </select>
+            <label class="filter-check">
+              <input type="checkbox" id="filter-verified">
+              <span>隐藏仍有待确认项</span>
+            </label>
+            <div class="filter-status-wrap">
+              <span id="result-status" class="result-status" role="status" aria-live="polite">正在载入目录…</span>
+              <button type="button" id="reset-filters-btn" class="link-btn is-hidden">重置全部</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mobile Country Quick-Strip -->
+        <div id="mobile-country-strip" class="mobile-country-strip" aria-label="移动端国家速选"></div>
+
+        <!-- Sidebar + Results Layout -->
+        <div class="directory-layout">
+          <aside class="sidebar">
+            <div class="sidebar-card">
+              <div class="sidebar-head">
+                <span>国家与地区聚焦</span>
+                <button type="button" id="sidebar-all-btn" class="link-btn is-hidden">显示全部</button>
+              </div>
+              <div class="sidebar-search-wrap">
+                <input id="sidebar-search" class="sidebar-search" type="search" autocomplete="off" placeholder="快速筛国家 / 区号（如 瑞士、+44）" aria-label="快速筛选侧边栏国家">
+              </div>
+              <nav id="country-sidebar" class="sidebar-nav" aria-label="国家索引"></nav>
+              <div class="sidebar-note">
+                <strong>保号不只看充值</strong>
+                <p>游客实名期限、零余额连续闲置、账户余额都可能影响号码有效期。</p>
+              </div>
+            </div>
+          </aside>
+
+          <div class="results-col">
+            <div id="focus-banner" class="focus-banner is-hidden">
+              <span id="focus-banner-text"></span>
+              <button type="button" id="exit-focus-btn" class="link-btn">← 查看全部国家</button>
+            </div>
+            <div id="results-container"></div>
+            <noscript>
+              <div class="empty-box">
+                <h3>需要启用 JavaScript</h3>
+                <p>请启用 JavaScript 以使用目录筛选与交互功能，或直接下载 <a href="data.json">完整结构化资料（data.json）</a>。</p>
+              </div>
+            </noscript>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- VIEW 2: RETENTION EXPLORER -->
+    <section id="view-retention" class="view-panel is-hidden container section-page" aria-label="保号规则速查">
+      <div class="section-head">
+        <p class="eyebrow-pill">长期留号前，先查触发条件</p>
+        <h2>保号规则速查表</h2>
+        <p class="section-desc">下面是不同指定产品的触发条件与到期后果，并非统一的“最便宜保号”推荐；宽限期不等于正常服务期。点击任意国家／产品可查看完整条款与官方来源。</p>
+      </div>
+
+      <div class="ret-toolbar">
+        <div class="ret-search-wrap">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.25" cy="10.25" r="6.65" fill="currentColor" fill-opacity=".10"/><circle cx="10.25" cy="10.25" r="6.65"/><path d="m15.35 15.35 4.9 4.9" stroke-width="2.5"/><path d="M7.5 7.8a3.7 3.7 0 0 1 2.8-1.25" stroke-width="1.35"/></svg>
+          <input id="ret-search" type="search" autocomplete="off" placeholder="输入国家、产品、金额或天数（如：365天、HK$10、PAC、游客、180天）">
+        </div>
+        <div id="ret-tags" class="ret-tags" role="group" aria-label="按保号规则类型筛选"></div>
+      </div>
+
+      <div class="table-card">
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col" style="width:24%">国家／产品</th>
+                <th scope="col" style="width:13%">规则类型</th>
+                <th scope="col" style="width:33%">保号动作或限制</th>
+                <th scope="col" style="width:30%">到期后</th>
+              </tr>
+            </thead>
+            <tbody id="ret-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+      <p class="table-footnote">每条规则仅适用于指定产品。相关来源与细则在产品详情内；表格不对游客登记、欠费或合规停机作例外承诺。</p>
+    </section>
+
+    <!-- VIEW 3: READING GUIDE & DISCLAIMER -->
+    <section id="view-guide" class="view-panel is-hidden container section-page section-narrow" aria-label="阅读说明与免责声明">
+      <div class="section-head">
+        <p class="eyebrow-pill">先分清，再选择</p>
+        <h2>有号码，不代表能一直用。</h2>
+      </div>
+
+      <div class="reading-grid">
+        <article class="reading-card">
+          <span class="tip-code lg">SIM</span>
+          <h3>卡片形式和运营商类型分开看</h3>
+          <p>eSIM 是卡的载入方式；MVNO 是运营商的业务类型。实体卡也可以来自虚拟运营商，eSIM 也可以来自自建网络的运营商。</p>
+        </article>
+        <article class="reading-card">
+          <span class="tip-code lg">30d</span>
+          <h3>三种时间，分别计算</h3>
+          <p>购买后的激活期限、套餐权益有效期、号码保留期限互不等同。充值可能延长其中一项，也可能受游客实名期限限制。</p>
+        </article>
+        <article class="reading-card">
+          <span class="tip-code lg">+00</span>
+          <h3>号码功能和使用国家分开看</h3>
+          <p>覆盖多个国家的卡，未必发放各国本地号码。能收短信，也不等于能通过银行、平台或政府的实名验证。</p>
+        </article>
+      </div>
+
+      <div id="disclaimer" class="disclaimer-panel">
+        <div class="disclaimer-copy">
+          <p class="disclaimer-kicker">关于这份指南 · 完整条款</p>
+          <h3>内容与免责声明</h3>
+
+          <div class="disclaimer-special-note" role="note">
+            <strong>特别提醒：</strong>本站仅作公开信息整理与参考，不构成购买推荐或可用性承诺。所有产品的购买、激活、使用、资费及保号政策均以运营商官方最新规定为准。
+          </div>
+
+          <div class="disclaimer-sections">
+            <article class="disclaimer-section-card">
+              <h4><span class="clause-num">一</span>网站性质与立场</h4>
+              <p>本站为独立的全球 SIM、eSIM、号码卡及通信资费信息整理与查询项目，旨在为用户提供公开资料查询、产品对比及相关信息参考。</p>
+              <p>本站不代表任何国家或地区的运营商、品牌、企业、政府部门或监管机构。除另有明确说明外，本站与所收录的运营商及相关企业不存在官方隶属、代理或授权合作关系。</p>
+              <p>本站内容仅作信息整理与交流，不构成购买推荐、商业推广、法律意见或任何形式的服务承诺，亦无意针对、贬低或刻意抹黑任何个人、企业、品牌及组织。</p>
+            </article>
+
+            <article class="disclaimer-section-card">
+              <h4><span class="clause-num">二</span>内容来源与 AI 辅助声明</h4>
+              <p>本站部分内容由人工及 AI 辅助查询、整理、翻译、分析与生成，信息主要来源于运营商官方网站、公开业务条款、监管机构公开资料及其他公开渠道。</p>
+              <p>每条资料所附链接用于帮助读者追溯具体产品与核查依据。来源可能包含运营商页面、监管资料和第三方销售渠道；链接可访问或被列为来源，并不表示来源方认可本站的解释，也不表示本站取得了复制、翻译或再发布该页面内容的许可。</p>
+              <p>尽管本站尽可能对相关资料进行核查，但受信息更新频率、语言翻译、地区差异、网页访问限制及 AI 生成内容局限性等因素影响，无法保证所有内容百分之百准确、完整、实时或适用于所有用户。</p>
+              <p>「已核验」、复核备注与核查日期反映本站当时的内部整理状态，不代表运营商正式确认，不代表每一项价格或规则在访问时仍然有效，也不是版权或商标授权证明。</p>
+              <p>本站标注的核实时间仅代表相关资料的查询或整理时间，不代表对应产品在该时间之后仍然有效。</p>
+              <p>如本站内容与官方信息存在差异，请以运营商最新官方公告、服务条款、客服答复及账户实际显示为准。</p>
+            </article>
+
+            <article class="disclaimer-section-card">
+              <h4><span class="clause-num">三</span>产品购买、激活与地区限制</h4>
+              <p><strong>并非本站收录的所有 SIM、eSIM 产品均支持直接在线购买、远程办理、境外激活或开通后立即使用。</strong></p>
+              <p>部分产品可能要求在指定国家或地区完成首次激活、本地基站注册、实体门店办理、实名认证、入境核验或使用符合要求的支付方式，也可能存在年龄、国籍、居住地、签证、设备型号及其他办理限制。</p>
+              <p>本站收录某项产品，并不代表该产品可在全球范围内购买、激活或使用，也不代表中国大陆用户一定能够正常办理或使用。</p>
+              <p>有关产品在中国大陆及其他国家或地区的购买资格、激活条件、国际漫游、网络接入及实际可用性，请以运营商官方最新规定和当地适用法律法规为准。</p>
+              <p>本站仅对相关公开信息进行整理，不对产品的购买成功率、激活成功率或实际使用效果作出保证。</p>
+            </article>
+
+            <article class="disclaimer-section-card">
+              <h4><span class="clause-num">四</span>价格、费用与套餐有效期</h4>
+              <p>本站所列价格、套餐权益、流量额度、通话及短信资费、充值金额、优惠活动与有效期等信息，可能随运营商政策、销售渠道、地区及时间发生变化。</p>
+              <p>部分价格可能为限时优惠、新用户优惠、特定渠道价格或附带其他使用条件的价格，不一定包含税费、运费、激活费、行政费、漫游费、汇率转换费及其他附加费用。</p>
+              <p>套餐有效期、号码有效期、余额有效期、实名认证有效期及漫游服务有效期可能相互独立，不应将其中一项有效期直接理解为号码或全部通信服务的有效期。</p>
+              <p>实际费用及服务权益请以运营商官方结算页面、账户显示及最新服务条款为准。</p>
+            </article>
+
+            <article class="disclaimer-section-card">
+              <h4><span class="clause-num">五</span>号码保留与通信功能</h4>
+              <p>本站所列保号方式、最低充值金额、号码有效期及续期条件仅供参考。</p>
+              <p>即使用户按照相关规则进行充值、发送短信、拨打电话或保持网络注册，也不代表号码一定能够长期保留。</p>
+              <p>运营商可能因长期境外漫游、长期未使用、实名认证到期、账户异常、政策调整、服务终止或其他原因限制服务、冻结账户、暂停号码或回收号码。</p>
+              <p>本站不保证任何产品能够永久保号，也不保证其支持国际漫游、Wi-Fi Calling（VoWiFi）、VoLTE、短信接收、短信发送、语音通话或其他通信功能。</p>
+              <p>相关功能可能受到设备硬件、系统版本、运营商配置、所在地区、网络环境及账户状态等因素影响。</p>
+            </article>
+
+            <article class="disclaimer-section-card">
+              <h4><span class="clause-num">六</span>验证码及第三方平台兼容性</h4>
+              <p>拥有真实手机号码，并不代表该号码一定能够接收所有平台的验证码或通过第三方平台的身份验证。</p>
+              <p>不同银行、金融机构、互联网平台、政府服务及其他第三方服务可能对号码所属国家或地区、运营商类型、号码类型及使用环境设置独立限制。</p>
+              <p>本站不保证任何号码能够用于特定平台注册、账户绑定、身份认证、验证码接收或账户恢复。</p>
+              <p>请勿将未经充分验证的号码作为重要账户、资金账户或关键业务的唯一安全验证方式。</p>
+            </article>
+
+            <article class="disclaimer-section-card">
+              <h4><span class="clause-num">七</span>法律法规与合规使用</h4>
+              <p>用户在购买、办理、激活及使用相关通信产品时，应遵守所在国家或地区及服务提供方所在地适用的法律法规、实名认证要求、通信管理规定及运营商服务协议。</p>
+              <p>本站不鼓励或支持虚假实名认证、冒用他人身份、诈骗、骚扰、垃圾短信及其他违法违规行为，也不提供规避运营商或第三方平台合规要求的保证。</p>
+              <p>用户应自行了解相关产品的合法办理条件及使用限制，并对自身行为依法承担相应责任。</p>
+            </article>
+
+            <article class="disclaimer-section-card">
+              <h4><span class="clause-num">八</span>第三方链接与外部服务</h4>
+              <p>本站可能包含运营商官方网站、监管机构网站及其他第三方平台的链接，仅用于方便用户查询原始资料及核实相关信息。</p>
+              <p>本站无法控制第三方网站的内容、服务状态、安全性、隐私政策、交易行为及后续变更，也不对第三方网站提供的产品或服务作出担保。</p>
+              <p>用户在访问第三方网站、提交个人资料、进行实名认证或支付费用前，应自行确认网站真实性、安全性及相关服务条款。</p>
+            </article>
+
+            <article class="disclaimer-section-card">
+              <h4><span class="clause-num">九</span>知识产权与开源声明</h4>
+              <p>本站涉及的第三方品牌名称、商标、产品名称及其他受知识产权保护的内容，其相关权利归各自权利人所有。</p>
+              <p>本站引用相关名称及公开资料，主要用于产品识别、信息介绍、资料整理及来源说明，不代表获得相关品牌的官方认可或授权。</p>
+              <p>本项目将程序代码、样式及有权授权的原创图形按 MIT 许可发布；将有权授权的原创说明文字、翻译、资料选择与编排按 CC BY 4.0 发布。网页文件可能同时包含代码与编辑文字，应分别按对应许可理解。团队署名为 Haoka Field Guide contributors；具体范围以仓库中的许可文件为准。</p>
+              <p>上述许可不授予第三方商标、Logo、照片、页面版式、条款原文或外部数据库的权利。本站不主张对单纯事实享有排他权；但资料公开可查不等于其受保护的文字表达可以任意复制。转载或衍生本站内容时，请核对相应许可与来源，并避免暗示任何运营商或本站为其背书。</p>
+              <p>本声明用于解释项目立场，不增加 MIT 或 CC BY 4.0 的许可限制，也不能替代真实的权属核查。更多细节见 <a href="LEGAL_NOTICE.md">项目权利与内容声明</a>。</p>
+              <p><strong>如认为某一条目涉及侵权或其他权利问题，请提供具体页面、争议内容、权属或来源依据和可供回复的联系方式。维护者会核查，并视情况更正、暂时隐藏或移除相关内容；收到投诉本身不等于已认定侵权。</strong></p>
+            </article>
+
+            <article class="disclaimer-section-card">
+              <h4><span class="clause-num">十</span>商业关系与独立性</h4>
+              <p>本站收录、展示、排序或对比某项产品，不代表本站对该产品作出推荐、担保或背书。</p>
+              <p>如未来涉及赞助、商业合作、推广链接、免费测评产品或其他可能影响内容独立性的利益关系，本站将对相关内容作出适当说明。</p>
+            </article>
+
+            <article class="disclaimer-section-card">
+              <h4><span class="clause-num">十一</span>责任限制</h4>
+              <p>本站按照现有资料及实际可获得的信息提供查询服务，不对网站持续可用性、信息准确性或特定用途适用性作出明示或默示保证。</p>
+              <p>用户应在购买、充值、续费、保号及使用相关产品前独立核实信息，并自行判断相关风险。</p>
+              <p>对于因运营商政策调整、资料更新延迟、第三方服务变化、购买或激活失败、号码回收、账户限制、通信中断及其他相关情况造成的损失，本站在适用法律允许的范围内，不承担依法不应由本站承担的责任。</p>
+              <p>本声明不排除或限制依据适用法律不得排除或限制的责任，也不影响用户依法享有的合法权益。</p>
+            </article>
+
+            <article class="disclaimer-section-card">
+              <h4><span class="clause-num">十二</span>内容纠错、建议与联系方式</h4>
+              <p>由于本站收录的国家、地区及产品数量较多，难免存在信息遗漏、翻译偏差、资料过时或其他错误。</p>
+              <p>如发现相关问题，或有资料补充、纠错、<strong>涉嫌侵权内容删除／修改请求</strong>、其他异议、合作及改进建议，欢迎通过本站提供的渠道联系维护者；核实后将第一时间删除或修改对应内容。</p>
+              <p>提交公开反馈时，请勿附上完整手机号码、身份证件、验证码、账户凭证或他人的个人资料；涉及未公开证据时，请使用私下联系渠道。</p>
+              <p><strong>请优先通过论坛留言进行反馈。</strong> 由于联系邮箱为邮件转发地址，可能存在邮件转发失败或丢件等情况，因此电子邮件仅作为补充联系渠道。</p>
+              <p>本站保留根据实际情况对网站内容及本免责声明进行补充、修订和更新的权利。有关更新以本站最新公布的内容为准。</p>
+            </article>
+          </div>
+        </div>
+
+        <aside class="contact-card is-sticky">
+          <h4>建议、纠错与合作</h4>
+          <p class="contact-desc">如发现资料过时、有误、<strong>存在涉嫌侵权内容或有其他异议</strong>，请告知具体条目与说明，<strong>核实后我将第一时间删除或修改对应内容</strong>。<strong>请优先通过论坛留言进行反馈</strong>，电子邮件仅作为补充联系渠道。</p>
+          <div class="contact-alert" role="note">
+            <strong>联系渠道提醒（请优先论坛留言）：</strong>由于下方邮箱为邮件转发地址，可能存在转发失败或丢件等情况。如确实有问题或需要回复，请优先在论坛留言。
+          </div>
+          <a class="contact-link" href="mailto:sunlamp.bitumen6y@icloud.com">
+            <span>
+              <strong>发送邮件（补充渠道）</strong>
+              <small>sunlamp.bitumen6y@icloud.com</small>
+            </span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="3" fill="currentColor" fill-opacity=".12"/><rect x="3" y="5.5" width="18" height="13" rx="3"/><path d="m4.1 7.1 6.3 5a2.5 2.5 0 0 0 3.2 0l6.3-5"/><path d="m4.4 16.9 4.1-3.5m11.1 3.5-4.1-3.5" stroke-width="1.15"/></svg>
+          </a>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- Persistent Bottom Disclaimer & Footer -->
+  <footer class="site-footer container">
+    <div class="footer-disclaimer-bar">
+      <div class="footer-disclaimer-copy">
+        <div class="footer-disclaimer-head">
+          <strong>免责声明</strong>
+          <span class="status-pill status-partial">部分内容由 AI 生成 · 不保证 100% 准确</span>
+        </div>
+        <p>本站部分内容由 AI 辅助整理与生成，仅供信息查询与参考，不构成购买推荐或可用性承诺。<strong>并非所有 SIM、eSIM 产品均支持远程购买、境外激活或在中国大陆正常使用</strong>，部分产品可能存在本地激活、实名认证及其他地区限制。实际资费、办理条件、使用范围及保号政策请以运营商官方最新规定为准。如有资料错误、<strong>涉嫌侵权内容或其他异议，请优先通过论坛留言联系我，核实后将第一时间删除或修改对应内容</strong>（电子邮件仅作为补充联系渠道）。</p>
+      </div>
+      <div class="footer-disclaimer-actions">
+        <a class="ghost-btn" href="mailto:sunlamp.bitumen6y@icloud.com">邮箱：sunlamp.bitumen6y@icloud.com</a>
+        <button type="button" id="footer-open-disclaimer" class="soft-btn">完整免责声明 →</button>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>号卡地理志 · Haoka Field Guide · 最近更新于 <span id="footer-checked">2026-12-12</span></span>
+      <div class="footer-bottom-actions">
+        <a href="LEGAL_NOTICE.md" class="link-btn">权利声明</a>
+        <a href="LICENSE" class="link-btn">代码许可</a>
+        <a href="LICENSE-DATA.md" class="link-btn">资料许可</a>
+        <a href="en.html" class="link-btn" lang="en">English</a>
+        <button type="button" id="footer-export-btn" class="link-btn">导出当前 CSV</button>
+        <button type="button" id="print-btn" class="link-btn">打印／保存 PDF</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Side-by-Side Compare Dock -->
+  <div id="compare-dock" class="compare-dock is-hidden" role="region" aria-label="产品对比栏">
+    <div class="compare-dock-left">
+      <span class="compare-badge" id="compare-count-label">已选 0/3</span>
+      <div id="compare-chips" class="compare-chips"></div>
+    </div>
+    <div class="compare-dock-actions">
+      <button type="button" id="clear-compare-btn" class="subtle-btn">清空</button>
+      <button type="button" id="open-compare-btn" class="primary-btn">并排对比</button>
+    </div>
+  </div>
+
+  <!-- Slide-over Product Detail Drawer -->
+  <div id="detail-drawer" class="drawer-backdrop" role="dialog" aria-modal="true" aria-labelledby="drawer-title" aria-hidden="true">
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <div class="drawer-header-copy">
+          <div class="drawer-badges" id="drawer-badges"></div>
+          <h2 id="drawer-title"></h2>
+          <p id="drawer-subtitle"></p>
+        </div>
+        <div class="drawer-header-actions">
+          <button type="button" id="drawer-compare-btn" class="ghost-btn compact">+ 对比</button>
+          <button type="button" id="drawer-copy-link" class="ghost-btn compact">复制链接</button>
+          <button type="button" id="drawer-close" class="close-btn" aria-label="关闭详情">×</button>
+        </div>
+      </div>
+      <div id="drawer-body" class="drawer-body"></div>
+    </div>
+  </div>
+
+  <!-- Side-by-Side Compare Modal -->
+  <div id="compare-modal" class="modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="compare-modal-title">
+    <div class="modal-dialog modal-xl">
+      <div class="modal-header">
+        <div>
+          <p class="modal-kicker">并排对比</p>
+          <h3 id="compare-modal-title">已选号码卡核心参数对照</h3>
+        </div>
+        <button type="button" id="compare-close" class="close-btn" aria-label="关闭对比">×</button>
+      </div>
+      <div id="compare-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- FX Rates Info Modal -->
+  <div id="fx-modal" class="modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="fx-modal-title">
+    <div class="modal-dialog modal-md">
+      <div class="modal-header">
+        <div>
+          <p class="modal-kicker">自动换算人民币 · 参考汇率</p>
+          <h3 id="fx-modal-title">当前换算汇率与说明</h3>
+        </div>
+        <button type="button" id="fx-close" class="close-btn" aria-label="关闭汇率说明">×</button>
+      </div>
+      <div id="fx-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <button type="button" id="back-to-top" class="back-to-top" aria-label="返回顶部" title="返回顶部">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17.5 14.5-4.4-4.4a1.55 1.55 0 0 0-2.2 0l-4.4 4.4"/></svg>
+  </button>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
