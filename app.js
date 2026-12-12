@@ -1579,6 +1579,7 @@ function bindEvents() {
   $('#compare-modal').onclick = e => { if (e.target.id === 'compare-modal') { $('#compare-modal').classList.add('is-hidden'); syncBodyScrollLock(); } };
 
   document.addEventListener('keydown', e => {
+    if ($('#activation-notice')?.open) return;
     if (e.key === '/' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName) && state.nav === 'directory') {
       e.preventDefault();
       $('#search-input').focus();

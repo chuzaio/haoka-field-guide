@@ -500,6 +500,36 @@
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17.5 14.5-4.4-4.4a1.55 1.55 0 0 0-2.2 0l-4.4 4.4"/></svg>
   </button>
 
+  <!-- Activation and roaming notice: shown on each new page load -->
+  <dialog id="activation-notice" class="activation-notice" aria-labelledby="activation-notice-title" aria-describedby="activation-notice-lead">
+    <div class="activation-notice-header">
+      <span class="activation-notice-icon" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 4.1 2.5 17.6A2 2 0 0 0 4.2 20h15.6a2 2 0 0 0 1.7-2.4L13.7 4.1a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4m0 3h.01"/></svg>
+      </span>
+      <div>
+        <p class="activation-notice-kicker">Before you continue</p>
+        <h2 id="activation-notice-title">SIM / eSIM activation and roaming notice</h2>
+      </div>
+    </div>
+    <div class="activation-notice-body">
+      <p id="activation-notice-lead"><strong>Not all SIM or eSIM cards can be activated, used, or connected to roaming services directly in mainland China or other countries and regions.</strong></p>
+      <p>Some products may require activation in their country or region of issue, or another location specified by the operator. This may include connecting to a local mobile network or completing other required activation steps.</p>
+      <p>Your country or region may not be included in the operator’s official roaming or service coverage list. Successful activation does not guarantee that roaming or other services will work.</p>
+      <p class="activation-notice-reference">Before purchasing or signing up, check the operator’s latest official activation requirements, roaming coverage and restrictions. Actual availability is subject to official terms and real-world conditions.</p>
+    </div>
+    <form method="dialog" class="activation-notice-actions">
+      <button type="submit" class="primary-btn" autofocus>I understand</button>
+    </form>
+  </dialog>
+  <script>
+    (function () {
+      var notice = document.getElementById('activation-notice');
+      if (typeof notice.showModal !== 'function') return;
+      notice.addEventListener('cancel', function (event) { event.preventDefault(); });
+      notice.showModal();
+    })();
+  </script>
+
   <script type="module" src="app.js"></script>
 </body>
 </html>

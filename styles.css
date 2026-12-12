@@ -1740,11 +1740,45 @@ html[data-theme="dark"] .icon-moon { display: none; }
   *, *::before, *::after { transition: none !important; }
 }
 
+/* Activation and roaming notice shown on each page load */
+html:has(.activation-notice[open]) { overflow: hidden; }
+.activation-notice {
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: var(--shadow-lg);
+  padding: 0;
+  width: min(560px, calc(100% - 32px));
+  max-width: none;
+  max-height: calc(100% - 32px);
+  max-height: calc(100dvh - 32px);
+  overflow: hidden;
+  margin: auto;
+}
+.activation-notice[open] { display: flex; flex-direction: column; }
+.activation-notice::backdrop { background: var(--backdrop); backdrop-filter: blur(4px); }
+.activation-notice-header { display: flex; align-items: center; gap: 12px; padding: 20px 22px 17px; border-bottom: 1px solid var(--border); }
+.activation-notice-icon { flex: 0 0 44px; height: 44px; display: grid; place-items: center; background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber-border); border-radius: 12px; }
+.activation-notice-kicker { color: var(--amber); font-size: 12px; font-weight: 600; margin: 0 0 3px; }
+.activation-notice-header h2 { font-size: 19px; line-height: 1.4; margin: 0; }
+.activation-notice-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 18px 22px; font-size: 14px; line-height: 1.75; color: var(--ink-2); }
+.activation-notice-body p { margin: 0 0 12px; }
+.activation-notice-body strong { color: var(--ink); }
+.activation-notice-body .activation-notice-reference { margin: 0; padding: 11px 13px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 9px; }
+.activation-notice-actions { flex: 0 0 auto; border-top: 1px solid var(--border); padding: 14px 22px 18px; display: flex; justify-content: flex-end; }
+.activation-notice-actions .primary-btn { min-height: 44px; min-width: 120px; font-size: 14px; padding: 9px 20px; }
+@media (max-width: 540px) {
+  .activation-notice-header, .activation-notice-body, .activation-notice-actions { padding-left: 16px; padding-right: 16px; }
+  .activation-notice-header h2 { font-size: 17px; }
+  .activation-notice-actions .primary-btn { width: 100%; }
+}
+
 /* Print Stylesheet */
 @media print {
   body { background: #ffffff; color: #102a43; padding-bottom: 0; font-size: 11pt; }
   .topbar, .hero-search-wrap, .tips-banner, .filter-panel, .mobile-country-strip,
-  .sidebar, .focus-banner, .compare-dock, .drawer-backdrop, .modal-backdrop,
+  .sidebar, .focus-banner, .compare-dock, .drawer-backdrop, .modal-backdrop, .activation-notice,
   .card-actions, .inv-trigger-btn, .footer-bottom-actions, .footer-disclaimer-actions, .back-to-top {
     display: none !important;
   }

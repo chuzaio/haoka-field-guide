@@ -2,20 +2,17 @@
 
 [中文](README.md) | [English](README.en.md)
 
-按国家和地区查询带号码的实体 SIM 与 eSIM：比较运营商、原币价格、有效期、开卡条件和保号规则，并附资料来源。
+号卡地理志是按国家和地区组织的实体 SIM 与 eSIM 资料目录，收录具有电话号码的产品，并提供中英文界面。项目整理资费、有效期、激活要求、漫游条件、号码保留规则及资料来源，供检索和比较。
 
-> GitHub 仓库简介：`号卡地理志 | Open bilingual SIM & eSIM directory with pricing, activation, number-retention rules, and sources.`
-
-**English:** An open, bilingual directory of physical SIM and eSIM plans with phone numbers, including pricing, activation requirements, number-retention rules, and source links.
-
-## 项目概况
+## 功能与资料范围
 
 - 中英文静态页面，可按国家、洲、卡型、号码功能和资料状态筛选。
 - 产品详情、保号速查、最多三项并排对比、CSV 导出及打印视图。
+- 页面载入时显示中英文激活与漫游提醒，提示读者先核对运营商的地区限制。
 - 浏览器本地计算参考汇率；页面运行时无需外部 CDN 或第三方 API。
 - 初始资料快照日期为 **2026-12-12**，包含 **101** 个国家或地区、**300** 条产品资料。数量和条款会随着维护变化。
 
-这里的资料仅供查询。价格、开卡资格、漫游、通信功能及保号政策可能变化，办理前应以运营商的最新条款和实际账户显示为准。项目与所列品牌没有官方隶属或授权关系。
+收录范围并不完整，价格、适用条件和资料数量会随项目维护而变化。本项目独立整理公开资料，与所列运营商及品牌不存在官方隶属或授权关系。产品是否可以购买、激活、漫游或长期保留号码，应以运营商现行条款、实际账户状态和当地适用要求为准。
 
 ## 文件结构
 
@@ -28,12 +25,10 @@
 | `LEGAL_NOTICE.md`、`LEGAL_NOTICE.en.md` | 中英文详细权利与内容声明 |
 | `README.en.md` | 完整英文项目介绍 |
 | `CONTRIBUTING.md`、`CONTRIBUTING.en.md` | 中英文贡献规范 |
-| `RELEASE_CHECKLIST.md`、`RELEASE_CHECKLIST.en.md` | 首次公开发布前的权属和内容核查 |
-| `GITHUB_UPLOAD.md`、`GITHUB_UPLOAD.en.md` | 中英文 GitHub 建仓与上传清单 |
 
 ## 本地运行
 
-这是无需构建的静态站。用任意 HTTP 静态服务器服务本目录，然后打开 `index.html` 或 `en.html`。例如已安装 Python 3 时：
+项目为静态网站，无构建步骤。以本目录作为静态服务器的发布根目录，保留两份 HTML、两份 JSON、JavaScript 和样式文件的相对路径。使用 Python 3 本地预览时可运行：
 
 ```sh
 python3 -m http.server 8000
@@ -53,10 +48,10 @@ python3 -m http.server 8000
 - 项目有权授权的原创说明文字、翻译、资料选择与编排：**CC BY 4.0**，见 [LICENSE-DATA.md](LICENSE-DATA.md)。
 - 第三方品牌名称和商标、外部网页及其原文不因本项目的许可而获得授权。单纯事实也不被本项目主张排他权。
 
-初始内容包含 AI 辅助整理。来源链接和“已核验”状态不代表每条资料一直有效，也不等于第三方授予转载许可。首次公开仓库前请完成 [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md)。
+部分初始资料经 AI 辅助整理，仍可能存在错误或过时内容。来源链接和“已核验”状态仅反映资料整理时的核查情况，不构成持续有效性的保证，也不代表第三方授予转载许可。
 
 第三方权利、来源使用、用户依赖和投诉处理的详细说明见 [项目权利与内容声明](LEGAL_NOTICE.md)。该说明不改变 MIT 或 CC BY 4.0 的许可条款。
 
 ## 纠错与联系
 
-发现资料错误、失效链接或权利问题时，请指出国家、产品、问题字段及来源依据。站点当前提供联系邮箱；建仓库后也可启用 GitHub Issues 作为公开纠错渠道。
+资料更正、来源补充、翻译和代码改进遵循 [贡献指南](CONTRIBUTING.md)。具体条目错误可通过仓库 Issues 反馈；一般问题和维护建议可在 Discussions 讨论。涉及个人资料或未公开证据时，应使用站点列出的非公开联系渠道。

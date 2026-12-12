@@ -505,6 +505,36 @@
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17.5 14.5-4.4-4.4a1.55 1.55 0 0 0-2.2 0l-4.4 4.4"/></svg>
   </button>
 
+  <!-- Activation and roaming notice: shown on each new page load -->
+  <dialog id="activation-notice" class="activation-notice" aria-labelledby="activation-notice-title" aria-describedby="activation-notice-lead">
+    <div class="activation-notice-header">
+      <span class="activation-notice-icon" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 4.1 2.5 17.6A2 2 0 0 0 4.2 20h15.6a2 2 0 0 0 1.7-2.4L13.7 4.1a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4m0 3h.01"/></svg>
+      </span>
+      <div>
+        <p class="activation-notice-kicker">使用前请注意</p>
+        <h2 id="activation-notice-title">SIM / eSIM 激活与漫游提醒</h2>
+      </div>
+    </div>
+    <div class="activation-notice-body">
+      <p id="activation-notice-lead"><strong>并非所有 SIM 或 eSIM 卡都能在中国大陆或其他国家和地区直接激活、漫游或正常使用。</strong></p>
+      <p>部分产品可能需要在发行地或运营商指定的国家或地区激活，例如连接当地移动网络，或按照运营商要求完成其他激活步骤。</p>
+      <p>您所在的国家或地区也可能不在运营商官方公布的漫游或服务支持范围内，即使已完成激活，也不代表一定可以正常漫游或使用。</p>
+      <p class="activation-notice-reference">购买或办理前，请核实运营商最新的官方激活条件、漫游支持列表及相关限制，具体以官方说明及实际使用情况为准。</p>
+    </div>
+    <form method="dialog" class="activation-notice-actions">
+      <button type="submit" class="primary-btn" autofocus>我知道了</button>
+    </form>
+  </dialog>
+  <script>
+    (function () {
+      var notice = document.getElementById('activation-notice');
+      if (typeof notice.showModal !== 'function') return;
+      notice.addEventListener('cancel', function (event) { event.preventDefault(); });
+      notice.showModal();
+    })();
+  </script>
+
   <script type="module" src="app.js"></script>
 </body>
 </html>
